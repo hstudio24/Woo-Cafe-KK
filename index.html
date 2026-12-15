@@ -2795,5 +2795,34 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
   </script>
+  <!-- ==================== AUTO-HIDE HEADER (hide on scroll down, return on scroll up) ==================== -->
+  <style>
+    header.sticky { transition: transform .3s ease; will-change: transform; }
+    header.sticky.header-hidden { transform: translateY(-100%); }
+    @media (prefers-reduced-motion: reduce) { header.sticky { transition: none; } }
+  </style>
+  <script>
+    (function () {
+      var header = document.querySelector('header.sticky');
+      if (!header) return;
+      var lastY = window.pageYOffset || 0, ticking = false, THRESHOLD = 8;
+      function show() { header.classList.remove('header-hidden'); }
+      function hide() { header.classList.add('header-hidden'); }
+      function update() {
+        var y = Math.max(0, window.pageYOffset || document.documentElement.scrollTop || 0);
+        var diff = y - lastY;
+        if (y <= header.offsetHeight) { show(); }
+        else if (Math.abs(diff) >= THRESHOLD) { if (diff > 0) hide(); else show(); }
+        else { ticking = false; return; }
+        lastY = y;
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      /* keyboard users tabbing into the header should always see it */
+      header.addEventListener('focusin', show);
+    })();
+  </script>
 </body>
 </html>
