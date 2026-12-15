@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The AnnEdible Cakery — Sulaman Square, Kota Kinabalu</title>
+  <title>WOO Cafe — Sulaman Square, Kota Kinabalu</title>
 
   <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Clean Geometric Sans) + Noto Sans SC for Chinese -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -106,6 +106,115 @@
       background-size: 16px 16px;
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
     }
+
+    /* =====================================================================
+       MOBILE GLASS BOTTOM NAV (phones only: below the md breakpoint where
+       the desktop links appear)
+       ===================================================================== */
+    .mnav { display: none; }
+    @media (max-width: 767px) {
+      .mnav {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        margin-inline: auto;
+        width: min(calc(100% - 24px), 420px);
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        z-index: 40;                       /* below the backdrop (50), drawer (60) and receipt modal (70) */
+        padding: 6px;
+        border-radius: 9999px;             /* matches the site's pill buttons and language switcher */
+        background: rgba(250, 247, 242, 0.78);   /* oat tint */
+        -webkit-backdrop-filter: blur(18px) saturate(1.5);
+        backdrop-filter: blur(18px) saturate(1.5);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 14px 34px -12px rgba(35, 31, 30, 0.30), 0 0 0 1px rgba(35, 31, 30, 0.05);
+      }
+      .mnav-track {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .mnav-pill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        z-index: 0;
+        border-radius: 9999px;
+        background: rgba(200, 109, 81, 0.13);              /* terracotta tint */
+        box-shadow: inset 0 0 0 1px rgba(200, 109, 81, 0.26);
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.9);
+        will-change: transform, width;
+        transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), width 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease;
+        pointer-events: none;
+      }
+      .mnav-pill.on { opacity: 1; }
+      .mnav-item {
+        position: relative;
+        z-index: 1;
+        min-height: 54px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 2px;
+        margin: 0;
+        border: 0;
+        border-radius: 9999px;
+        background: none;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.1;
+        color: #635A56;                                    /* espressoMuted */
+        cursor: pointer;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        transition: color 250ms ease;
+      }
+      .mnav-ico-wrap { position: relative; display: block; width: 24px; height: 24px; transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1); }
+      .mnav-ico { display: block; width: 24px; height: 24px; }
+      .mnav-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mnav-item.active { color: #AD573D; }                /* terracottaDark */
+      .mnav-item.active .mnav-ico-wrap { transform: translateY(-2px); }
+      .mnav-bag { color: #AD573D; }
+      .mnav-bag .mnav-ico { color: #C86D51; }
+      .mnav-item:active .mnav-ico-wrap { transform: scale(0.9); }
+      .mnav-item:focus-visible { outline: 2px solid #5C7A67; outline-offset: -2px; }   /* sage */
+      /* Bag count badge: mirrors #bagCountBadge in the header */
+      .mnav-badge {
+        display: none;
+        position: absolute;
+        top: -6px;
+        right: -10px;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 9999px;
+        background: #C86D51;
+        color: #FAF7F2;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 17px;
+        text-align: center;
+        box-shadow: 0 0 0 2px rgba(250, 247, 242, 0.95);
+      }
+      .mnav-badge.on { display: block; }
+      /* keep the footer clear of the floating bar */
+      #footer-location { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .mnav { background: #FAF7F2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mnav-pill, .mnav-item, .mnav-ico-wrap { transition: none !important; }
+    }
   </style>
 </head>
 <body class="bg-oat text-espresso antialiased selection:bg-terracotta/20 selection:text-espresso">
@@ -127,11 +236,11 @@
       <!-- Brand Wordmark -->
       <a href="#top" class="flex items-center gap-2.5 group min-w-0">
         <div class="w-9 h-9 rounded-full bg-terracotta text-oat flex items-center justify-center font-editorial font-semibold text-base shadow-sm group-hover:scale-105 transition-transform shrink-0">
-          A
+          W
         </div>
         <div class="truncate">
           <span class="font-editorial font-semibold text-sm sm:text-base tracking-tight text-espresso block leading-none truncate">
-            The AnnEdible
+            WOO Cafe
           </span>
           <span class="text-[11px] text-espressoMuted block mt-0.5 truncate" data-i18n="brandSub">
             Sulaman Square · KK
@@ -276,8 +385,8 @@
             <div class="relative rounded-3xl overflow-hidden border border-sandBorder shadow-soft bg-oatCard aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3]">
               <img
                 src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85"
-                alt="Artisanal celebration cake and patisserie crafted at The AnnEdible Cakery"
-                onerror="this.onerror=null;this.src='https://placehold.co/900x675/F2ECE1/231F1E?text=The+AnnEdible+Cakery';"
+                alt="Artisanal celebration cake and patisserie crafted at WOO Cafe"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x675/F2ECE1/231F1E?text=WOO+Cafe';"
                 class="w-full h-full object-cover object-center"
               />
               <!-- Unobtrusive Signature Studio Badge -->
@@ -590,7 +699,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-oat/15">
         <div class="md:col-span-5 space-y-3">
-          <h3 class="font-editorial text-2xl font-semibold">The AnnEdible Cakery</h3>
+          <h3 class="font-editorial text-2xl font-semibold">WOO Cafe</h3>
           <p class="text-sm text-oat/80 leading-relaxed" data-i18n="footerDesc">
             Artisanal cakery &amp; café in Sulaman Square, Kota Kinabalu. Muslim-friendly ingredients, calm dine-in seating, and structured WhatsApp ordering.
           </p>
@@ -649,11 +758,38 @@
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-oat/65">
-        <span>&copy; <span id="currentYear">2026</span> The AnnEdible Cakery. All rights reserved.</span>
+        <span>&copy; <span id="currentYear">2026</span> WOO Cafe. All rights reserved.</span>
         <span class="font-medium text-oat/90">Interactive Web Demo crafted by @_HSTUDIO24</span>
       </div>
     </div>
   </footer>
+
+  <!-- Mobile glass bottom navigation (phones only) -->
+  <nav id="mobileNav" class="mnav" aria-label="Quick navigation">
+    <div class="mnav-track" id="mnavTrack">
+      <span class="mnav-pill" id="mnavPill" aria-hidden="true"></span>
+        <a href="#menu-section" class="mnav-item" data-target="menu-section">
+          <span class="mnav-ico-wrap"><svg class="mnav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9.5h11v4.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14z"/><path d="M16 10.8h1.1a2.4 2.4 0 0 1 0 4.8H15.4"/><path d="M4 21h13"/><path d="M8.5 3.2c0 1.2 1 1.4 1 2.6M12 3.2c0 1.2 1 1.4 1 2.6"/></svg></span>
+          <span class="mnav-label" data-i18n="mnavMenu">Menu</span>
+        </a>
+        <a href="#custom-cake-section" class="mnav-item" data-target="custom-cake-section">
+          <span class="mnav-ico-wrap"><svg class="mnav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M5 20.5v-6.8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6.8"/><path d="M5 16.2c1.4 1.1 2.4 1.1 3.5 0s2.4-1.1 3.5 0 2.4 1.1 3.5 0 2.1-1.1 3.5 0"/><path d="M12 11.7V8.6"/><path d="M12 3.4c.9 1 1.2 1.7 1.2 2.4a1.2 1.2 0 0 1-2.4 0c0-.7.3-1.4 1.2-2.4z"/></svg></span>
+          <span class="mnav-label" data-i18n="mnavCustom">Custom</span>
+        </a>
+        <button type="button" class="mnav-item mnav-bag" onclick="openBagDrawer()">
+          <span class="mnav-ico-wrap"><svg class="mnav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.2 9V7.5a3.8 3.8 0 0 1 7.6 0V9"/><path d="M5.2 9h13.6l.9 11a1 1 0 0 1-1 1.1H5.3a1 1 0 0 1-1-1.1z"/></svg><span id="mnavBadge" class="mnav-badge" aria-hidden="true"></span></span>
+          <span class="mnav-label" data-i18n="mnavBag">Bag</span>
+        </button>
+        <a href="#classes-section" class="mnav-item" data-target="classes-section">
+          <span class="mnav-ico-wrap"><svg class="mnav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10.2h17"/></svg></span>
+          <span class="mnav-label" data-i18n="mnavClasses">Classes</span>
+        </a>
+        <a href="#footer-location" class="mnav-item" data-target="footer-location">
+          <span class="mnav-ico-wrap"><svg class="mnav-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <span class="mnav-label" data-i18n="mnavLocation">Location</span>
+        </a>
+    </div>
+  </nav>
 
   <!-- Backdrop for Order Bag Drawer -->
   <div
@@ -856,13 +992,13 @@
             <div class="w-32 h-32 rounded-2xl bg-oatCard border-2 border-espresso/15 p-2.5 flex flex-col items-center justify-between shrink-0 shadow-sm">
               <span class="text-[10px] font-bold tracking-wider uppercase text-terracotta">DuitNow QR</span>
               <div class="w-16 h-16 rounded-lg duitnow-qr-pattern border border-espresso/20"></div>
-              <span class="text-[9px] font-semibold text-espressoMuted">ANNEDIBLE KK</span>
+              <span class="text-[9px] font-semibold text-espressoMuted">WOO CAFE KK</span>
             </div>
 
             <!-- Bank / Account Info + Copy Button -->
             <div class="flex-1 space-y-2 text-center sm:text-left w-full">
               <div class="text-xs font-bold text-espresso" data-i18n="accHolderTitle">
-                The AnnEdible Cakery (Maybank / DuitNow)
+                WOO Cafe (Maybank / DuitNow)
               </div>
               <div class="flex items-center justify-center sm:justify-start gap-2 bg-oatCard border border-sandBorder rounded-xl px-3 py-2">
                 <span id="bankAccountNumber" class="font-mono text-xs sm:text-sm font-bold text-espresso select-all">
@@ -976,7 +1112,7 @@
             Official E-Receipt
           </span>
           <h3 id="receiptModalTitle" class="font-editorial text-xl font-semibold text-espresso">
-            The AnnEdible Cakery
+            WOO Cafe
           </h3>
           <p class="text-[11px] text-espressoMuted">Wisma D, Sulaman Square, 88450 Kota Kinabalu</p>
         </div>
@@ -994,7 +1130,7 @@
       <div id="receiptContentBox" class="bg-oat rounded-2xl p-4 border border-sandBorder space-y-3 text-xs">
         <div class="flex justify-between items-center">
           <span class="text-espressoMuted" data-i18n="rcptTxnId">Transaction ID</span>
-          <span id="rcptIdVal" class="font-mono font-bold text-espresso">ANN-20261209-0000</span>
+          <span id="rcptIdVal" class="font-mono font-bold text-espresso">WOO-20261209-0000</span>
         </div>
         <div class="flex justify-between items-center">
           <span class="text-espressoMuted" data-i18n="rcptTimestamp">Timestamp</span>
@@ -1085,6 +1221,11 @@
         navCustom: 'Custom Cake',
         navClasses: 'Classes & Events',
         navLocation: 'Location',
+        mnavMenu: 'Menu',
+        mnavCustom: 'Custom',
+        mnavBag: 'Bag',
+        mnavClasses: 'Classes',
+        mnavLocation: 'Location',
         orderBag: 'Bag',
         halalBadge: 'Muslim-Friendly · Halal Ingredients',
         noDmNote: 'WhatsApp Orders Only · 9am–9pm',
@@ -1164,7 +1305,7 @@
         payCounterSub: 'Pickup only',
         lblPaymentPlan: 'Payment Plan',
         deliveryFullLock: '100% Full Payment required for Delivery',
-        accHolderTitle: 'The AnnEdible Cakery (Maybank / DuitNow)',
+        accHolderTitle: 'WOO Cafe (Maybank / DuitNow)',
         copyAccBtn: 'Copy',
         slipInstruct: 'Upload your transfer slip screenshot below to unlock e-receipt generation.',
         lblUploadSlip: 'Upload Payment Slip Screenshot *',
@@ -1206,6 +1347,11 @@
         navCustom: '定制蛋糕估价',
         navClasses: '烘焙班与活动',
         navLocation: '门店位置',
+        mnavMenu: '菜单',
+        mnavCustom: '定制',
+        mnavBag: '订单袋',
+        mnavClasses: '课程',
+        mnavLocation: '位置',
         orderBag: '订单袋',
         halalBadge: '清真友好 · 精选Halal食材',
         noDmNote: '仅限 WhatsApp 下单 · 9am–9pm',
@@ -1285,7 +1431,7 @@
         payCounterSub: '仅限自取',
         lblPaymentPlan: '付款方案',
         deliveryFullLock: '配送订单需支付 100% 全款',
-        accHolderTitle: 'The AnnEdible Cakery (Maybank / DuitNow)',
+        accHolderTitle: 'WOO Cafe (Maybank / DuitNow)',
         copyAccBtn: '复制',
         slipInstruct: '请上传转账截图以解锁生成官方电子收据。',
         lblUploadSlip: '上传付款截图 *',
@@ -1327,6 +1473,11 @@
         navCustom: 'Kek Tempahan',
         navClasses: 'Kelas & Acara',
         navLocation: 'Lokasi',
+        mnavMenu: 'Menu',
+        mnavCustom: 'Tempahan',
+        mnavBag: 'Beg',
+        mnavClasses: 'Kelas',
+        mnavLocation: 'Lokasi',
         orderBag: 'Beg',
         halalBadge: 'Mesra Muslim · Bahan Halal',
         noDmNote: 'Tempahan WhatsApp Sahaja · 9pg–9mlm',
@@ -1406,7 +1557,7 @@
         payCounterSub: 'Ambil sendiri sahaja',
         lblPaymentPlan: 'Pelan Pembayaran',
         deliveryFullLock: 'Bayaran penuh 100% diperlukan untuk Penghantaran',
-        accHolderTitle: 'The AnnEdible Cakery (Maybank / DuitNow)',
+        accHolderTitle: 'WOO Cafe (Maybank / DuitNow)',
         copyAccBtn: 'Salin',
         slipInstruct: 'Muat naik tangkapan skrin slip pindahan anda di bawah untuk menjana e-resit.',
         lblUploadSlip: 'Muat Naik Tangkapan Skrin Slip Pembayaran *',
@@ -1637,6 +1788,110 @@
       root.style.scrollBehavior = prev;
     }
 
+    /* NAV KIT: sliding pill, scroll-spy and smooth anchored scrolling */
+    (function (cfg) {
+      var nav = document.querySelector(cfg.nav);
+      if (!nav) return;
+      var track = cfg.track ? nav.querySelector(cfg.track) : nav;
+      var pill = nav.querySelector(cfg.pill);
+      if (!pill || !track) return;
+      var items = [];
+      Array.prototype.forEach.call(nav.querySelectorAll(cfg.tab), function (a) {
+        var id = cfg.target(a);
+        var sec = id ? document.getElementById(id) : null;
+        if (sec) items.push({ a: a, id: id, sec: sec });
+      });
+      var active = null, ticking = false, lockUntil = 0, lockTimer = 0;
+      function reduce() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+      /* put the pill behind a tab; the first reveal snaps into place instead of sliding in from the corner */
+      function place() {
+        if (!active) { pill.classList.remove("on"); return; }
+        var tr = track.getBoundingClientRect(), r = active.getBoundingClientRect();
+        if (!r.width) return;
+        var x = r.left - tr.left, y = r.top - tr.top;
+        function apply() {
+          pill.style.width = r.width + "px";
+          pill.style.height = r.height + "px";
+          pill.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(1)";
+        }
+        if (!pill.classList.contains("on")) {
+          pill.style.transition = "none"; apply(); void pill.offsetWidth;
+          pill.style.transition = ""; pill.classList.add("on");
+        } else apply();
+      }
+      function setActive(a) {
+        if (a === active) return;
+        active = a;
+        items.forEach(function (it) {
+          var on = it.a === a;
+          it.a.classList.toggle("active", on);
+          if (on) it.a.setAttribute("aria-current", "page"); else it.a.removeAttribute("aria-current");
+        });
+        place();
+      }
+      /* the section under the reading line is active; none (a section without a tab) hides the pill */
+      function spy() {
+        ticking = false;
+        if (performance.now() < lockUntil) return;
+        var line = window.innerHeight * 0.4, cur = null;
+        for (var i = 0; i < items.length; i++) {
+          var r = items[i].sec.getBoundingClientRect();
+          if (r.top <= line && r.bottom > line) { cur = items[i].a; break; }
+        }
+        setActive(cur);
+      }
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", function () { place(); onScroll(); });
+      window.addEventListener("orientationchange", function () { setTimeout(function () { place(); onScroll(); }, 250); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+      if ("ResizeObserver" in window) new ResizeObserver(place).observe(nav);
+
+      /* the sticky header covers the top of the screen, so the heading must land just below it */
+      function offset() {
+        var h = document.querySelector(cfg.header);
+        var b = h ? h.getBoundingClientRect().bottom : 0;
+        return Math.max(0, b) + 12;
+      }
+      /* position in the page ignoring transforms, so a section still fading/sliding in doesn't skew the target */
+      function docTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+      function release() { lockUntil = 0; clearTimeout(lockTimer); spy(); }
+      nav.addEventListener("click", function (e) {
+        var a = e.target.closest(cfg.tab);
+        if (!a || !nav.contains(a)) return;
+        var id = cfg.target(a);
+        var sec = id ? document.getElementById(id) : null;
+        if (!sec) return;                      /* action tabs (Book) keep the site's own handler */
+        e.preventDefault(); e.stopPropagation();
+        setActive(a);                          /* move the pill now, don't wait for the scroll */
+        lockUntil = performance.now() + 1200;  /* stop the spy fighting the smooth scroll */
+        clearTimeout(lockTimer); lockTimer = setTimeout(release, 1250);
+        var y = id === cfg.top ? 0 : Math.max(0, docTop(sec) - offset());
+        window.scrollTo({ top: y, behavior: reduce() ? "auto" : "smooth" });
+      });
+      /* a finger or wheel takes over from the animated scroll immediately */
+      ["wheel", "touchstart"].forEach(function (t) {
+        window.addEventListener(t, function () { if (lockUntil) release(); }, { passive: true });
+      });
+      if ("onscrollend" in window) window.addEventListener("scrollend", function () { if (lockUntil) release(); });
+      spy();
+    })({ nav: "#mobileNav", track: "#mnavTrack", pill: "#mnavPill", tab: ".mnav-item", target: function (a) { return a.getAttribute("data-target"); }, header: "header.sticky", top: null });
+
+    /* Mirror the header's bag counter onto the Bag tab (shown only when the bag has items) */
+    (function () {
+      var src = document.getElementById('bagCountBadge');
+      var dst = document.getElementById('mnavBadge');
+      if (!src || !dst) return;
+      function sync() {
+        var n = (src.textContent || '').trim();
+        dst.textContent = n;
+        dst.classList.toggle('on', n !== '' && n !== '0');
+      }
+      new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
+      sync();
+    })();
+
     // Always open at the top, even when returning to the page (refresh, back button, reopened tab)
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     forceScrollTop();
@@ -1649,7 +1904,7 @@
       syncDeliveryConfig();
       // Restore the language the visitor chose last time (survives refresh)
       try {
-        const saved = localStorage.getItem('annedibleLang');
+        const saved = localStorage.getItem('wooCafeLang');
         if (saved && I18N[saved] && saved !== currentLang) setLanguage(saved);
       } catch (e) {}
       renderAll();
@@ -1727,7 +1982,7 @@
         }
       });
 
-      try { localStorage.setItem('annedibleLang', lang); } catch (e) {}
+      try { localStorage.setItem('wooCafeLang', lang); } catch (e) {}
 
       syncDeliveryConfig();
       renderAll();
@@ -1868,7 +2123,7 @@
                 <img
                   src="${item.img}"
                   alt="${title}"
-                  onerror="this.onerror=null;this.src='https://placehold.co/640x400/F2ECE1/231F1E?text=AnnEdible';"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x400/F2ECE1/231F1E?text=WOO+Cafe';"
                   class="w-full h-full object-cover"
                 />
                 <!-- Lead-Time Pill -->
@@ -2228,7 +2483,7 @@
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const dd = String(now.getDate()).padStart(2, '0');
       const rand4 = String(Math.floor(1000 + Math.random() * 9000));
-      const txnId = `ANN-${yyyy}${mm}${dd}-${rand4}`;
+      const txnId = `WOO-${yyyy}${mm}${dd}-${rand4}`;
       const timestampStr = now.toLocaleString(({ en: 'en-MY', zh: 'zh-CN', ms: 'ms-MY' })[currentLang], {
         dateStyle: 'medium',
         timeStyle: 'short'
@@ -2345,7 +2600,7 @@
 
       ctx.fillStyle = '#231F1E';
       ctx.font = 'bold 28px Georgia, serif';
-      ctx.fillText('The AnnEdible Cakery', 68, 92);
+      ctx.fillText('WOO Cafe', 68, 92);
 
       ctx.fillStyle = '#635A56';
       ctx.font = '16px sans-serif';
@@ -2443,7 +2698,7 @@
       const r = latestReceiptData;
       const itemLines = r.lines.map((l) => `- ${l.qty}x ${l.name} (RM ${l.amount.toFixed(2)})`).join('\n');
       return [
-        `*THE ANNEDIBLE CAKERY — ORDER TICKET*`,
+        `*WOO CAFE — ORDER TICKET*`,
         `Txn ID: ${r.txnId}`,
         `Customer: ${r.custName} (${r.custPhone})`,
         `Fulfillment & Payment: ${r.fulfillSummary}`,
@@ -2507,7 +2762,7 @@
       const estRange = document.getElementById('customPriceRange').textContent;
 
       const msg = [
-        `*CUSTOM CAKE QUOTE REQUEST — THE ANNEDIBLE CAKERY*`,
+        `*CUSTOM CAKE QUOTE REQUEST — WOO CAFE*`,
         `Tier / Size: ${selectedCustomTierLabel}`,
         `Base Flavor: ${flavorText}`,
         `Design Style: ${styleText}`,
@@ -2528,7 +2783,7 @@
       const note = document.getElementById('sessionNote').value.trim();
 
       const msg = [
-        `*BAKING CLASS / EVENT ENQUIRY — THE ANNEDIBLE CAKERY*`,
+        `*BAKING CLASS / EVENT ENQUIRY — WOO CAFE*`,
         `Session / Event Type: ${sessionText}`,
         `Preferred Date: ${prefDate}`,
         `Pax / Guests: ${pax}`,
